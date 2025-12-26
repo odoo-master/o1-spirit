@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>o1 Spirit | Digital Haptics</title>
+    <meta name="description" content="Universal Haptic Interface for Spiritual Texts. Touching the Unseen.">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --accent-color: #FFD700;
+            /* Amber / Altın Sarısı */
+            --dim-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box_sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Courier New', Courier, monospace;
+            /* Kod ve Daktilo hissi */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Animations --- */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(255, 215, 0, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Header --- */
+        header {
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        /* --- Hero Section --- */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* Arkaplandaki Temsili Kalp Atışı */
+        .haptic-core {
+            width: 1px;
+            height: 1px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            position: absolute;
+            z-index: 0;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 50px 20px rgba(255, 215, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            z-index: 1;
+            animation: fadeIn 1s ease-out;
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: #888;
+            max-width: 600px;
+            margin-bottom: 3rem;
+            z-index: 1;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        /* --- Feature Grid --- */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            width: 100%;
+            z-index: 1;
+            margin-bottom: 4rem;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .feature-card {
+            border: 1px solid var(--dim-color);
+            padding: 2rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent-color);
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .feature-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        /* --- CTA Button --- */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border: 2px solid var(--text-color);
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            z-index: 1;
+            margin-top: 1rem;
+            animation: fadeIn 2.5s ease-out;
+        }
+
+        .btn:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        .github-btn {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .github-btn:hover {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #555;
+            border-top: 1px solid #111;
+        }
+
+        /* --- Accessibility --- */
+        @media (prefers-reduced-motion: reduce) {
+
+            .haptic-core,
+            h1,
+            p,
+            .features,
+            .btn {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">o1<span>.fit</span></div>
+        <nav>
+        </nav>
+    </header>
+
+    <main>
+        <div class="haptic-core"></div>
+
+        <h1>TOUCH THE UNSEEN</h1>
+        <p class="subtitle">
+            Görmeyen gözler için Braille, duymayan kulaklar için titreşim.<br>
+            Kutsal metinleri sadece okumayın, <strong>hissedin</strong>.
+        </p>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>01. Spatial Braille</h3>
+                <p>Ekranı parmak uçlarınızla keşfedin. Mekansal ses ve titreşim ile Braille okuma deneyimi.</p>
+            </div>
+            <div class="feature-card">
+                <h3>02. Resonant Heart</h3>
+                <p>Telefonu kalbinize koyun. Makamın ritmini ve ruhunu vücudunuzda hissedin.</p>
+            </div>
+            <div class="feature-card">
+                <h3>03. Universal Spirit</h3>
+                <p>Sadece Kuran değil; tüm inançlar ve metinler için açık kaynaklı haptik kütüphane.</p>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+            <a href="https://github.com/senin-kullanici-adin/o1-spirit" target="_blank" class="btn github-btn">GITHUB
+                REPO</a>
+            <a href="#" class="btn">JOIN THE WAITING LIST</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>o1 Spirit Project &copy; 2025<br>Open Source & Non-Profit.</p>
+    </footer>
+
+</body>
+
+</html>
